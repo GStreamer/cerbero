@@ -2,18 +2,13 @@
 
 class Recipe(recipe.Recipe):
     name = 'dragonfire'
-    version = '0.1.5'
-    stype = SourceType.GIT
+    version = '0.2.0'
+    stype = SourceType.TARBALL
     btype = BuildType.CARGO
     licenses = [{License.MPLv2: ['LICENSE.md']}]
-    remotes = {'origin': 'https://gitlab.freedesktop.org/amyspark/dragonfire.git'}
-    commit = 'v0.1.5'
+    url = 'https://static.crates.io/crates/dragonfire/dragonfire-%(version)s.crate'
+    tarball_checksum = '35bf16737a1e5358720fc90439174bbc1a7bde0f6867cf40a489f57eb35eac84'
+    tarball_name = 'dragonfire-%(version)s.tar.gz'
+    tarball_dirname = 'dragonfire-%(version)s'
 
     files_bins = ['dragonfire']
-
-    # 0.1.4 uses vendored ar, which causes the following bugs:
-    # - https://github.com/rust-lang/cargo/issues/7169 (fixed in 1.100)
-    # - https://github.com/rust-lang/cargo/issues/17458
-    # So `--locked` must be passed to work around both.
-    def prepare(self):
-        self.cargo_args.append('--locked')
