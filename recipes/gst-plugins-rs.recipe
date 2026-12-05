@@ -83,6 +83,7 @@ class Recipe(recipe.Recipe):
         'tracers',
         'uriplaylistbin',
         'videofx',
+        'videoparsers',
         # 'vvdec': added conditionally below
         # 'webp',
         'webrtc',
@@ -191,6 +192,7 @@ class Recipe(recipe.Recipe):
                 'textahead',
                 'imagers',
                 # 'rswebp',
+                'rsvideoparsers',
             ],
             'codecs_restricted': [
                 'vvdec',
@@ -298,6 +300,7 @@ class Recipe(recipe.Recipe):
             'audiofx',
             'closedcaption',
             'imagers',
+            'videoparsers',
         )
         for each in need_v1_30:
             self.cargo_features.append(f'gst-plugin-{each}/v1_30')
