@@ -34,6 +34,7 @@ class Recipe(recipe.Recipe):
         'analytics',
         'audiofx',
         'audioparsers',
+        'audiotags',
         'audiomultimixer',
         'aws',
         'burn',
@@ -175,6 +176,7 @@ class Recipe(recipe.Recipe):
             ],
             'codecs': [
                 'rsaudioparsers',
+                'audiotags',
                 'cdg',
                 'claxon',
                 'dav1d',
@@ -289,6 +291,7 @@ class Recipe(recipe.Recipe):
             'json',
             'rtp',
             'audioparsers',
+            'audiotags',
             'isobmff',
             'uriplaylistbin',
             'dav1d',
