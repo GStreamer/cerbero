@@ -5,7 +5,7 @@ from cerbero.enums import Symbolication
 class Recipe(custom.GStreamer):
     name = 'gstreamer-1.0'
     btype = BuildType.MESON
-    tarball_checksum = '6dbf744f583131a34845cc641e803843766a9ba80ce00378a9043fd6d8d5fb38'
+    tarball_checksum = '041320e1889a998af84084546dbc4028d977727c4b9e247e67b6716dc0e597f8'
     deps = ['glib']
     bash_completions = ['gst-inspect-1.0', 'gst-launch-1.0']
 

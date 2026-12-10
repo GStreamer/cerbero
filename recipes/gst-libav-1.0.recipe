@@ -4,7 +4,7 @@ class Recipe(custom.GStreamer):
     name = 'gst-libav-1.0'
     licenses = [License.LGPLv2Plus]
     btype = BuildType.MESON
-    tarball_checksum = '4b3df21fa70972a80891d2298cf32c14a62c3db4483d545c7ac018230399186b'
+    tarball_checksum = '0a1988dff6fee52a238544187c58a843091d054b2c93bcb559cb505153930153'
     deps = ['gstreamer-1.0', 'gst-plugins-base-1.0', 'ffmpeg']
 
     files_plugins_codecs_restricted = ['%(libdir)s/gstreamer-1.0/libgstlibav%(mext)s']

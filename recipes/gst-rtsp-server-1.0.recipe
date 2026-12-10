@@ -3,7 +3,7 @@
 class Recipe(custom.GStreamer):
     name = 'gst-rtsp-server-1.0'
     btype = BuildType.MESON
-    tarball_checksum = 'b87ed564d857a226a3135bd2c42eae7b40eb64031cb9cbce124722af92cc8b9d'
+    tarball_checksum = 'ca9704ab8a7806e30bb1d090855958f14a812e4f40af38327e7562940d9d0105'
     deps = ['gstreamer-1.0', 'gst-plugins-base-1.0', 'gst-plugins-bad-1.0']
 
     files_devel = ['include/gstreamer-1.0/gst/rtsp-server', '%(libdir)s/pkgconfig/gstreamer-rtsp-server-1.0.pc']
