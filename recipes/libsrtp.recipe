@@ -5,10 +5,10 @@ import shutil
 
 class Recipe(recipe.Recipe):
     name = 'libsrtp'
-    version = '2.8.0'
+    version = '2.8.3'
     stype = SourceType.TARBALL
     url = 'https://github.com/cisco/%(name)s/archive/v%(version)s.tar.gz'
-    tarball_checksum = 'd123dcff5c56d4f1a9006f2b311ea99a85016cbf3bb24b1007885d422237db85'
+    tarball_checksum = 'dd658603493bfca0c66acee174c9655083a267f56f69d92a9d931300eb21b059'
     licenses = [{License.BSD_3_Clause: ['LICENSE']}]
 
     btype = BuildType.MESON
