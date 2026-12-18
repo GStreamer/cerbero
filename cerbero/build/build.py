@@ -1036,6 +1036,8 @@ class Meson(Build, ModifyEnvBase):
         for k, v in props.items():
             extra_properties += '{} = {}\n'.format(k, str(v))
 
+        binaries.update(self._get_glib_tools_binaries())
+
         # When building cross-macos-universal on arm64, we can use Rosetta to
         # transparently run the x86_64 binaries. Inform Meson about this.
         if (
@@ -1091,6 +1093,39 @@ class Meson(Build, ModifyEnvBase):
         )
         return contents
 
+    def _get_glib_tools_binaries(self):
+        if self.config._is_build_tools_config:
+            return {}
+        binaries = {}
+        bt_bindir = Path(self.config.build_tools_prefix, 'bin')
+        exe_suffix = self.config._get_exe_suffix()
+        tools = [
+            'gdbus',
+            'gio',
+            'gio-querymodules',
+            'glib-compile-resources',
+            'glib-compile-schemas',
+            'gobject-query',
+            'gresource',
+            'gsettings',
+            'gtester',
+        ]
+        pytools = [
+            'gdbus-codegen',
+            'glib-genmarshal',
+            'glib-mkenums',
+            'gtester-report',
+        ]
+        for tool in tools:
+            path = bt_bindir / (tool + exe_suffix)
+            if path.is_file():
+                binaries[tool] = [path.as_posix()]
+        for pytool in pytools:
+            path = bt_bindir / pytool
+            if path.is_file():
+                binaries[pytool] = [self.config.python_exe, path.as_posix()]
+        return binaries
+
     def _get_meson_native_file_contents(self):
         """
         Get a toolchain configuration that points to the build machine's
@@ -1130,7 +1165,11 @@ class Meson(Build, ModifyEnvBase):
             objc = false
             objcxx = false
         # We do not use cmake dependency files, speed up the build by disabling it
-        extra_binaries = 'cmake = {}'.format(str(false))
+        binaries = {'cmake': false}
+        binaries.update(self._get_glib_tools_binaries())
+        extra_binaries = ''
+        for k, v in binaries.items():
+            extra_binaries += '{} = {}\n'.format(k, str(v))
         contents = MESON_FILE_TPL.format(
             system=self.config.platform,
             cpu=self.config.arch,
@@ -1160,7 +1199,11 @@ class Meson(Build, ModifyEnvBase):
         # Tell meson to not use a native compiler for anything
         false = ['false']
         # We do not use cmake dependency files, speed up the build by disabling it
-        extra_binaries = 'cmake = {}'.format(str(false))
+        binaries = {'cmake': false}
+        binaries.update(self._get_glib_tools_binaries())
+        extra_binaries = ''
+        for k, v in binaries.items():
+            extra_binaries += '{} = {}\n'.format(k, str(v))
         contents = MESON_FILE_TPL.format(
             system=self.config.platform,
             cpu=self.config.arch,
